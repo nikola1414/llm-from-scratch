@@ -1,0 +1,28 @@
+# Coding models for a USB stick — pick ONE and download the .gguf into portable/models/
+#
+# Your machine: Ryzen 5 (7th-gen mobile), 16 GB RAM, RTX 4050 Laptop (6 GB VRAM).
+# All are Qwen2.5-Coder-Instruct (the strongest small open coding models as of early 2026),
+# in GGUF Q4_K_M quantization (the best size/quality trade-off).
+#
+# name                       file                                               size    fits on GPU?            best for
+# -------------------------  -------------------------------------------------  ------  ----------------------  --------------------------------
+# Qwen2.5-Coder-7B (default) qwen2.5-coder-7b-instruct-q4_k_m.gguf              ~4.7GB  mostly (partial offload) best quality your GPU can run
+# Qwen2.5-Coder-3B (fast)    qwen2.5-coder-3b-instruct-q4_k_m.gguf              ~2.0GB  fully                    fast, all on the 4050
+# Qwen2.5-Coder-1.5B (tiny)  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf            ~1.1GB  fully                    low-RAM / autocomplete-style
+#
+# Download (needs internet once; then it runs fully offline). Install the tiny CLI:
+#   pip install -U "huggingface_hub[cli]"
+#
+# 7B (recommended):
+#   hf download Qwen/Qwen2.5-Coder-7B-Instruct-GGUF qwen2.5-coder-7b-instruct-q4_k_m.gguf \
+#       --local-dir portable/models
+# 3B:
+#   hf download Qwen/Qwen2.5-Coder-3B-Instruct-GGUF qwen2.5-coder-3b-instruct-q4_k_m.gguf \
+#       --local-dir portable/models
+# 1.5B:
+#   hf download Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF qwen2.5-coder-1.5b-instruct-q4_k_m.gguf \
+#       --local-dir portable/models
+#
+# Verify the download (optional but recommended): compare against the SHA256 shown on the
+# model's Hugging Face "Files" page. On Linux/macOS: sha256sum portable/models/<file>
+# On Windows:  certutil -hashfile portable\models\<file> SHA256
