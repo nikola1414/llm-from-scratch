@@ -71,7 +71,7 @@ results in the README).
 Instruction tuning on `{"prompt", "response"}` JSON lines. The loss covers **only the
 response tokens** (prompt targets are −1, which `cross_entropy` ignores). The model
 therefore learns to answer questions rather than to write them, and it learns to end
-a turn with `<|endoftext|>`. `data/oz_sft.jsonl` has 50 Q&A pairs about the book as a
+a turn with `<|endoftext|>`. `data/oz_sft.jsonl` has 156 Q&A pairs about the book as a
 demo.
 
 ## Tests (`tests/`, run in CI)
