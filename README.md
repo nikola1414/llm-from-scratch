@@ -17,8 +17,7 @@ A GPT language model built from first principles in Python and PyTorch, in two v
   On the same model size and number of steps it reaches **15% lower bits per character**
   than v1 (2.07 vs 2.43), and the tuned version reaches **2.03**. See [v2](#v2-the-improved-model).
 
-Everything is written by hand: the tokenizers, data loaders, attention, transformer
-blocks, training loops, checkpointing and sampling. Only `torch` is used for tensors,
+v1 follows a course step by step. v2 was implemented mostly by an AI coding agent under my direction: I set the goals, ran the experiments and checked the results. Only `torch` is used for tensors,
 autograd and the optimizer.
 
 ```
@@ -77,7 +76,7 @@ with the shipped v2 model right away, run `python -m llm.generate --ckpt models/
 ├── models/                          shipped v2 checkpoints (3.5 MB each)
 │   ├── oz-base.pt                   pretrained on the book
 │   └── oz-chat.pt                   + instruction finetuned on data/oz_sft.jsonl
-├── data/oz_sft.jsonl                156 Q&A pairs about the book (with paraphrases)
+├── data/oz_sft.jsonl                50 Q&A pairs about the book (with paraphrases)
 ├── experiments/                     ablation script + result tables
 ├── tests/                           pytest suite (also run by GitHub Actions)
 ├── docs/                            concept notes for each stage
