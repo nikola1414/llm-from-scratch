@@ -76,7 +76,7 @@ with the shipped v2 model right away, run `python -m llm.generate --ckpt models/
 ├── models/                          shipped v2 checkpoints (3.5 MB each)
 │   ├── oz-base.pt                   pretrained on the book
 │   └── oz-chat.pt                   + instruction finetuned on data/oz_sft.jsonl
-├── data/oz_sft.jsonl                50 Q&A pairs about the book (with paraphrases)
+├── data/oz_sft.jsonl                156 Q&A pairs about the book (with paraphrases)
 ├── experiments/                     ablation script + result tables
 ├── tests/                           pytest suite (also run by GitHub Actions)
 ├── docs/                            concept notes for each stage
